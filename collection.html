@@ -1,0 +1,30 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Collection · BrainX Collector</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
+<body><div class="app">
+<nav><div class="brand">BrainX</div>
+<a href="index.html">Dashboard</a><a href="collection.html" aria-current="page">Collection</a>
+<span class="soon">Sources<small>v0.3</small></span><span class="soon">Review Queue<small>v0.5</small></span><span class="soon">Datasets<small>v1.0</small></span>
+<div class="user"><span id="userName"></span><button class="btn ghost" id="logout">Keluar</button></div></nav>
+<section class="page">
+<div class="top"><h1 class="t">Collection Manager</h1><span class="pill" id="conn">Memeriksa backend…</span></div>
+<div class="alert" id="err" hidden></div>
+<p class="note" id="srcNote"></p>
+<form class="cform" id="form">
+<label>Sumber<select id="source"></select></label>
+<label>Kategori<input id="category" required maxlength="60" placeholder="mis. economics"></label>
+<label>Batas record<input id="limit" type="number" min="1" value="50" required></label>
+</form>
+<div class="btns">
+<button class="btn" id="bStart" form="form">Start</button>
+<button class="btn ghost" id="bPause" type="button">Pause</button>
+<button class="btn ghost" id="bResume" type="button">Resume</button>
+<button class="btn ghost" id="bStop" type="button">Stop</button></div>
+<div class="prog" id="prog" hidden>
+<div class="top"><strong id="pTitle"></strong><span id="pStatus"></span></div>
+<progress id="pBar" value="0" max="1"></progress>
+<div class="kv"><div><b id="pDone">0</b><span>Diproses</span></div><div><b id="pOk">0</b><span>Berhasil</span></div><div><b id="pBad">0</b><span>Gagal</span></div></div>
+<p class="note" id="pErr"></p></div>
+<h2 class="h" style="margin-top:2rem">Riwayat sesi</h2>
+<div class="tw"><table><thead><tr><th>Mulai</th><th>Kategori</th><th>Sumber</th><th>Status</th><th>Proses</th><th>Berhasil</th><th>Gagal</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section></div>
+<script type="module" src="collection.js"></script></body></html>

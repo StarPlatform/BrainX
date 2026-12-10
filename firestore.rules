@@ -1,7 +1,7 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Activity log: hanya pemilik, append-only (tidak bisa diubah/dihapus dari klien).
+    // Activity log: pemilik boleh baca + menambah (log login). Tidak bisa diubah/dihapus dari klien.
     match /users/{uid}/activity_logs/{id} {
       allow read: if request.auth != null && request.auth.uid == uid;
       allow create: if request.auth != null && request.auth.uid == uid
@@ -10,10 +10,12 @@ service cloud.firestore {
         && request.resource.data.message is string && request.resource.data.message.size() < 300
         && request.resource.data.createdAt == request.time;
     }
-    // Data lain milik pengguna (profil, datasets, sources, collection_sessions).
-    // Akan diperketat per koleksi pada v0.2+ saat backend mulai menulis data.
-    match /users/{uid}/{col}/{doc=**} {
-      allow read, write: if request.auth != null && request.auth.uid == uid && col != 'activity_logs';
+    // collection_sessions & datasets ditulis HANYA oleh backend (Admin SDK); klien hanya membaca.
+    // sources: konfigurasi milik pemilik (dikelola dari klien pada v0.3).
+    match /users/{uid}/{col}/{id} {
+      allow read: if request.auth != null && request.auth.uid == uid
+        && col in ['collection_sessions','datasets','sources'];
+      allow write: if request.auth != null && request.auth.uid == uid && col == 'sources';
     }
     match /users/{uid} {
       allow read, write: if request.auth != null && request.auth.uid == uid;
