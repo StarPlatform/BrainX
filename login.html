@@ -1,0 +1,15 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Masuk · BrainX Collector</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
+<body class="auth">
+<aside><strong>StarX / BrainX</strong><div><h1>BrainX Collector</h1><p>Kumpulkan, periksa, dan kelola dataset AI dari sumber yang diizinkan.</p></div><small>v0.1 Foundation</small></aside>
+<main><form id="form" novalidate>
+<h2 id="title">Masuk</h2>
+<label id="nameRow" hidden>Nama<input id="name" autocomplete="name"></label>
+<label>Email<input id="email" type="email" required autocomplete="email"></label>
+<label>Kata sandi<input id="password" type="password" required minlength="6" autocomplete="current-password"></label>
+<button class="btn" id="submit">Masuk</button>
+<button class="btn ghost" id="google" type="button">Masuk dengan Google</button>
+<p class="msg" id="msg" role="alert"></p>
+<button class="link" id="toggle" type="button">Belum punya akun? Daftar</button>
+</form></main>
+<script type="module" src="./login.js"></script></body></html>

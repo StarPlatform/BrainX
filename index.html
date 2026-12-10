@@ -1,0 +1,23 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard · BrainX Collector</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
+<body><div class="app">
+<nav><div class="brand">BrainX</div>
+<a href="index.html" aria-current="page">Dashboard</a>
+<span class="soon">Collection<small>v0.2</small></span><span class="soon">Sources<small>v0.3</small></span>
+<span class="soon">Review Queue<small>v0.5</small></span><span class="soon">Datasets<small>v1.0</small></span>
+<div class="user"><span id="userName"></span><button class="btn ghost" id="logout">Keluar</button></div></nav>
+<section class="page">
+<div class="top"><h1 class="t">Dashboard</h1><button class="btn ghost" id="refresh">Muat ulang</button></div>
+<div class="alert" id="banner" hidden></div><div class="alert" id="err" hidden></div>
+<dl class="strip">
+<div><dt>Total record dataset</dt><dd id="sRecords">–</dd></div>
+<div><dt>Sesi pengumpulan</dt><dd id="sSessions">–</dd></div>
+<div><dt>Sumber aktif</dt><dd id="sSources">–</dd></div>
+<div><dt>Status pengumpulan</dt><dd id="sStatus">–</dd></div></dl>
+<div class="cols">
+<div><h2 class="h">Statistik pengumpulan</h2>
+<div class="kv"><div><b id="statOk">–</b><span>Berhasil</span></div><div><b id="statBad">–</b><span>Gagal</span></div></div>
+<p class="note" id="statNote"></p></div>
+<div><h2 class="h">Aktivitas terbaru</h2><ul class="log" id="activity"></ul></div>
+</div></section></div>
+<script type="module" src="./dashboard.js"></script></body></html>
