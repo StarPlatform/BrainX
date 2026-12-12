@@ -60,3 +60,6 @@ progress{width:100%;height:10px;margin:.6rem 0 1rem;accent-color:var(--blue)}
 .tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.9rem}
 th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--mute);font-weight:500}
 @media(max-width:800px){.cform{grid-template-columns:1fr}}
+/* v0.3 */
+.extra{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem}
+.extra:empty{display:none}.note.bad{color:var(--red)}

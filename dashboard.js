@@ -1,6 +1,6 @@
 import { configured, auth, db } from "./firebase.js";
 import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { collection, query, where, limit, getCountFromServer, getDocs }
+import { collection, query, where, limit, getCountFromServer, getDocs, getDoc, doc }
   from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 import { logActivity, recentActivity } from "./activity.js";
 
@@ -29,13 +29,13 @@ async function load(user) {
   const base = (name) => collection(db, "users", user.uid, name);
   try {
     const [records, sessions, active, live, all] = await Promise.all([
-      getCountFromServer(base("datasets")),
+      getDoc(doc(db, "users", user.uid, "stats", "summary")),
       getCountFromServer(base("collection_sessions")),
       getCountFromServer(query(base("sources"), where("active", "==", true))),
       getDocs(query(base("collection_sessions"), where("status", "in", ["running", "paused"]), limit(1))),
       getDocs(query(base("collection_sessions"), limit(500))),
     ]);
-    $("sRecords").textContent = fmt(records.data().count);
+    $("sRecords").textContent = fmt(records.exists() ? (records.data().totalRecords || 0) : 0);
     $("sSessions").textContent = fmt(sessions.data().count);
     $("sSources").textContent = fmt(active.data().count);
     const st = live.empty ? null : live.docs[0].data().status;
