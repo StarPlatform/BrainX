@@ -80,3 +80,5 @@ ul.log li.empty{grid-template-columns:1fr}
 details{margin-top:.4rem}summary{cursor:pointer;color:var(--blue);font-size:.9rem}
 .detail h4{margin:.8rem 0 .2rem;font-size:.85rem;color:var(--mute)}
 .detail pre{white-space:pre-wrap;word-break:break-word;font:inherit;margin:0;padding:.6rem;background:var(--paper);border:1px solid var(--line);border-radius:6px}
+/* v0.6 */
+input[type=file]{padding:.45rem}code{font-size:.85em}

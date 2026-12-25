@@ -1,0 +1,44 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Import · BrainX Collector</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
+<body><div class="app">
+<nav><div class="brand">BrainX</div>
+<a href="index.html">Dashboard</a><a href="collection.html">Collection</a><a href="import.html" aria-current="page">Import</a><a href="processing.html">Processing</a><a href="review.html">Review Queue</a>
+<span class="soon">Sources<small>v1.0</small></span><span class="soon">Datasets<small>v1.0</small></span>
+<div class="user"><span id="userName"></span><button class="btn ghost" id="logout">Keluar</button></div></nav>
+<section class="page">
+<div class="top"><h1 class="t">Manual Import</h1><span class="pill" id="conn">Memeriksa backend…</span></div>
+<div class="alert" id="err" hidden></div>
+<p class="note">Unggah dataset Anda sendiri (JSON, JSONL, CSV, atau TXT). Data masuk sebagai <b>pending</b> dengan sumber <code>manual_import</code>, lalu lewat Processing dan Review Queue seperti data lain. Pastikan Anda berhak memakai data tersebut.</p>
+<details><summary>Format yang didukung</summary><div class="detail">
+<h4>JSONL</h4><pre>{"instruction": "Apa itu inflasi?", "response": "Kenaikan harga umum.", "category": "economics"}</pre>
+<h4>JSON</h4><pre>[{"instruction": "...", "response": "...", "category": "..."}]</pre>
+<h4>CSV (baris pertama = judul kolom)</h4><pre>instruction,response,category
+Apa itu pajak?,"Iuran wajib kepada negara.",economics</pre>
+<h4>TXT (label, boleh banyak baris; tiap label Pertanyaan/Q/instruction baru memulai rekaman baru)</h4><pre>Pertanyaan: Apa itu nilai tukar?
+Jawaban: Harga satu mata uang dalam mata uang lain.
+Kategori: economics</pre>
+<p class="note">Wajib: instruksi dan respons. Opsional: konteks dan kategori. Label TXT: Pertanyaan/Question/Q/Instruksi, Jawaban/Answer/A/Respons, Konteks, Kategori.</p></div></details>
+<form class="cform" id="form" onsubmit="return false">
+<label>File<input type="file" id="file" accept=".json,.jsonl,.ndjson,.csv,.txt"></label>
+<label>Format<select id="fmt"><option value="auto">Tebak dari nama file</option><option value="jsonl">JSONL</option><option value="json">JSON</option><option value="csv">CSV</option><option value="txt">TXT</option></select></label>
+<label>Pemisah CSV<select id="delim"><option value="auto">Otomatis</option><option value=",">Koma ( , )</option><option value=";">Titik koma ( ; )</option><option value="tab">Tab</option></select></label>
+<label>Kategori bawaan<input id="category" value="general" maxlength="60" required></label>
+<label>Lisensi<input id="license" value="original" maxlength="40" list="lics" required></label>
+<datalist id="lics"><option value="original"><option value="cc0-1.0"><option value="cc-by-4.0"><option value="cc-by-sa-4.0"><option value="mit"><option value="apache-2.0"></datalist>
+<div class="extra">
+<label>Nama kolom/field instruksi<input id="mIns" placeholder="instruction"></label>
+<label>Nama kolom/field respons<input id="mRes" placeholder="response"></label>
+<label>Nama kolom/field konteks<input id="mCtx" placeholder="context"></label>
+<label>Nama kolom/field kategori<input id="mCat" placeholder="category"></label></div>
+</form>
+<p class="note">Isi nama kolom hanya jika berbeda dari bawaan (tidak berlaku untuk TXT). Lisensi <b>original</b> berarti data milik Anda sendiri.</p>
+<div class="btns"><label class="chk"><input type="checkbox" id="strict"> Batalkan semua jika ada baris bermasalah</label></div>
+<div class="btns" style="margin-top:.6rem"><button class="btn ghost" id="bCheck">Periksa file</button><button class="btn" id="bImport" disabled>Impor</button><span class="note" id="fileInfo"></span></div>
+<div class="prog" id="report" hidden>
+<div class="top"><strong id="rTitle">Hasil</strong></div>
+<div class="kv"><div><b id="rTotal">0</b><span>Baris dibaca</span></div><div><b id="rValid">0</b><span>Valid</span></div><div><b id="rInvalid">0</b><span>Bermasalah</span></div><div><b id="rImported">0</b><span>Diimpor</span></div></div>
+<p class="note" id="rNotes"></p>
+<h2 class="h" style="margin-top:1rem" id="pvTitle">Contoh baris valid</h2><ul class="log" id="preview"></ul>
+<h2 class="h" style="margin-top:1rem" id="erTitle">Baris bermasalah</h2><div class="tw"><table><thead><tr><th>Lokasi</th><th>Masalah</th></tr></thead><tbody id="errors"></tbody></table></div></div>
+</section></div>
+<script type="module" src="import.js"></script></body></html>
