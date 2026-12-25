@@ -1,0 +1,30 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review Queue · BrainX Collector</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
+<body><div class="app">
+<nav><div class="brand">BrainX</div>
+<a href="index.html">Dashboard</a><a href="collection.html">Collection</a><a href="processing.html">Processing</a><a href="review.html" aria-current="page">Review Queue</a>
+<span class="soon">Sources<small>v1.0</small></span><span class="soon">Datasets<small>v1.0</small></span>
+<div class="user"><span id="userName"></span><button class="btn ghost" id="logout">Keluar</button></div></nav>
+<section class="page">
+<div class="top"><h1 class="t">Quality Checker &amp; Review</h1><span class="pill" id="conn">Memeriksa backend…</span></div>
+<div class="alert" id="err" hidden></div>
+<dl class="strip">
+<div><dt>Perlu tinjauan</dt><dd id="sReview">–</dd></div>
+<div><dt>Disetujui</dt><dd id="sApproved">–</dd></div>
+<div><dt>Ditolak</dt><dd id="sRejected">–</dd></div>
+<div><dt>Belum diperiksa</dt><dd id="sPending">–</dd></div></dl>
+<p class="note" id="rules"></p>
+<div class="btns"><button class="btn" id="bQC">Jalankan Quality Checker</button></div>
+<div class="prog" id="qReport" hidden>
+<div class="top"><strong>Hasil pemeriksaan terakhir</strong></div>
+<div class="kv"><div><b id="qChecked">0</b><span>Diperiksa</span></div><div><b id="qApproved">0</b><span>Disetujui</span></div><div><b id="qRejected">0</b><span>Ditolak</span></div><div><b id="qReview">0</b><span>Perlu tinjauan</span></div></div>
+<ul class="log" id="qReasons"></ul><p class="note" id="qNotes"></p></div>
+<div class="tabs" id="tabs"><button class="tab" data-tab="review" aria-pressed="true">Perlu tinjauan</button><button class="tab" data-tab="rejected" aria-pressed="false">Ditolak</button><button class="tab" data-tab="approved" aria-pressed="false">Disetujui</button></div>
+<div class="bulk"><label class="chk"><input type="checkbox" id="selAll"> Pilih semua yang tampil</label>
+<input id="note" maxlength="300" placeholder="Catatan (opsional)">
+<button class="btn" id="bApprove">Approve</button><button class="btn ghost" id="bReject">Reject</button><button class="btn ghost" id="bRestore" hidden>Kembalikan ke tinjauan</button></div>
+<p class="note" id="msg" role="status"></p>
+<div id="list"></div>
+<div class="btns" style="margin-top:1rem"><button class="btn ghost" id="more" hidden>Muat lebih banyak</button><span class="note" id="count"></span></div>
+</section></div>
+<script type="module" src="review.js"></script></body></html>
