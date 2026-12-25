@@ -63,3 +63,7 @@ th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--line);wh
 /* v0.3 */
 .extra{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem}
 .extra:empty{display:none}.note.bad{color:var(--red)}
+/* v0.4 */
+.chk{display:flex;align-items:center;gap:.5rem;font-weight:400;color:var(--mute)}
+.btns{align-items:center}.kv{flex-wrap:wrap}
+ul.log li.empty{grid-template-columns:1fr}

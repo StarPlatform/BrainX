@@ -1,0 +1,26 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Processing · BrainX Collector</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
+<body><div class="app">
+<nav><div class="brand">BrainX</div>
+<a href="index.html">Dashboard</a><a href="collection.html">Collection</a><a href="processing.html" aria-current="page">Processing</a>
+<span class="soon">Sources<small>v1.0</small></span><span class="soon">Review Queue<small>v0.5</small></span><span class="soon">Datasets<small>v1.0</small></span>
+<div class="user"><span id="userName"></span><button class="btn ghost" id="logout">Keluar</button></div></nav>
+<section class="page">
+<div class="top"><h1 class="t">Data Processing</h1><span class="pill" id="conn">Memeriksa backend…</span></div>
+<div class="alert" id="err" hidden></div>
+<dl class="strip">
+<div><dt>Total record</dt><dd id="sTotal">–</dd></div>
+<div><dt>Belum diproses</dt><dd id="sUnproc">–</dd></div>
+<div><dt>Duplikat persis</dt><dd id="sDup">–</dd></div>
+<div><dt>Terlalu pendek</dt><dd id="sShort">–</dd></div></dl>
+<p class="note">Pemrosesan merapikan teks, menyeragamkan nama kategori, dan menandai duplikat yang sama persis. Teks asli tidak diubah dan tidak ada record yang dihapus. Status tetap <b>pending</b> sampai lolos Quality Checker.</p>
+<div class="btns"><button class="btn" id="bRun">Jalankan pemrosesan</button>
+<label class="chk"><input type="checkbox" id="reproc"> Proses ulang semua (setelah mengubah alias kategori)</label></div>
+<div class="prog" id="report" hidden>
+<div class="top"><strong>Hasil pemrosesan terakhir</strong></div>
+<div class="kv"><div><b id="rProc">0</b><span>Diproses</span></div><div><b id="rClean">0</b><span>Teks dirapikan</span></div><div><b id="rCat">0</b><span>Kategori diseragamkan</span></div><div><b id="rDup">0</b><span>Duplikat</span></div><div><b id="rShort">0</b><span>Terlalu pendek</span></div></div>
+<h2 class="h" style="margin-top:1rem">Contoh perubahan</h2><ul class="log" id="examples"></ul></div>
+<h2 class="h" style="margin-top:2rem">Kategori</h2>
+<div class="tw"><table><thead><tr><th>Kategori</th><th>Jumlah record</th></tr></thead><tbody id="cats"></tbody></table></div>
+</section></div>
+<script type="module" src="processing.js"></script></body></html>
